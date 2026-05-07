@@ -1,0 +1,669 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="images/logo-croped.png" type="image/png" />
+  <title>Team Ely · Contact</title>
+  <link rel="stylesheet" href="index.css" />
+  <style>
+    .nav-active { color: var(--accent) !important; font-weight: 700; }
+
+    /* ── HERO ──────────────────────────────────────────────────────── */
+    .cu-hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cu-hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(29,95,212,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(29,95,212,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cu-hero-inner { position: relative; z-index: 1; }
+
+    .cu-hero-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .cu-hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+      max-width: 780px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.35s forwards;
+    }
+
+    .cu-hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cu-hero-sub {
+      margin-top: 1.75rem;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.5s forwards;
+    }
+
+    .cu-hero-actions {
+      margin-top: 2.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.65s forwards;
+    }
+
+    .btn-ghost-dark {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost-dark:hover { color: var(--text); }
+
+    .cu-hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 0;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1s forwards;
+    }
+
+    .cu-hero-scroll::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: var(--text-faint);
+    }
+
+    /* ── SERVICES ──────────────────────────────────────────────────── */
+    .cu-services {
+      padding: 5rem 0;
+      background: var(--bg-section);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cu-services-header { margin-bottom: 3rem; }
+
+    .cu-services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .cu-svc-card {
+      background: var(--card);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      border-right: 1px solid var(--border);
+      transition: background 0.3s ease, transform 0.2s;
+      cursor: default;
+    }
+
+    .cu-svc-card:last-child { border-right: none; }
+
+    @media (max-width: 767px) {
+      .cu-svc-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .cu-svc-card:last-child { border-bottom: none; }
+    }
+
+    .cu-svc-card:hover { background: var(--accent); }
+
+    .cu-svc-card:hover .svc-num,
+    .cu-svc-card:hover .svc-title,
+    .cu-svc-card:hover .svc-tag,
+    .cu-svc-card:hover .svc-desc,
+    .cu-svc-card:hover .svc-link { color: #fff; }
+
+    .cu-svc-card:hover .svc-tag { color: rgba(255,255,255,0.7); }
+    .cu-svc-card:hover .svc-desc { color: rgba(255,255,255,0.85); }
+    .cu-svc-card:hover .svc-link { color: rgba(255,255,255,0.9); border-color: rgba(255,255,255,0.3); }
+
+    .svc-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-faint);
+      transition: color 0.3s;
+    }
+
+    .svc-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      transition: color 0.3s;
+    }
+
+    .svc-tag {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--text-muted);
+      transition: color 0.3s;
+    }
+
+    .svc-desc {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: var(--text-mid);
+      flex: 1;
+      transition: color 0.3s;
+    }
+
+    .svc-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      width: fit-content;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    /* ── CONTACT ──────────────────────────────────────────────────── */
+    .cu-contact {
+      padding: 5rem 0;
+      background: var(--bg);
+    }
+
+    .cu-inner {
+      display: grid;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .cu-inner { grid-template-columns: 1fr 1.4fr; gap: 6rem; }
+    }
+
+    .cu-heading {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      margin-top: 0.75rem;
+    }
+
+    .cu-desc {
+      margin-top: 1.25rem;
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+      max-width: 380px;
+    }
+
+    .cu-actions {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .cu-meta {
+      list-style: none;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .cu-meta li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      color: var(--text-mid);
+    }
+
+    .cu-meta .mi { font-size: 1rem; flex-shrink: 0; }
+    .cu-meta a { color: var(--accent); text-decoration: none; }
+
+    .cu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .cu-card-header {
+      background: var(--bg-section);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 2rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .cu-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border-soft);
+      transition: background 0.2s;
+    }
+
+    .cu-row:last-child { border-bottom: none; }
+    .cu-row:hover { background: var(--bg-section); }
+
+    .cu-row-key {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .cu-row-val {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.2rem;
+    }
+
+    /* ── ANIMATIONS ────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── Mobile ─────────────────────────────────────────────────────── */
+    @media (max-width: 767px) {
+      .cu-hero { min-height: auto; padding: 5rem 0 3rem; }
+      .cu-hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
+      .cu-hero-sub { font-size: 0.95rem; margin-top: 1.25rem; }
+      .cu-hero-actions { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .cu-contact { padding: 3rem 0; }
+      .cu-inner { gap: 2.5rem; }
+      .cu-heading { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+    }
+
+    @media (max-width: 480px) {
+      .cu-hero { padding: 4.5rem 0 2.5rem; }
+      .cu-hero h1 { font-size: clamp(1.7rem, 9vw, 2.4rem); }
+      .contact-form-card { padding: 1.5rem 1.25rem; }
+      .cu-contact { padding: 2rem 0; }
+      .form-actions { flex-direction: column; align-items: stretch; }
+      .form-actions .btn-primary,
+      .form-actions .btn-ghost { text-align: center; }
+    }
+
+    /* ── FORM ──────────────────────────────────────────────────────── */
+    .contact-form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 560px) {
+      .form-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--bg-section);
+      border: 1.5px solid var(--border);
+      border-radius: 0.875rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+      margin-bottom: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover { color: var(--text); }
+    .req { color: #e53e3e; }
+
+    .success-screen {
+      padding: 4rem 0;
+      max-width: 600px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Sticky Header ────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" style="text-decoration:none; flex-shrink:0;">
+          <img src="images/logo-teamely.png" alt="Team Ely" class="navbar-logo" />
+        </a>
+        <ul class="navbar-nav">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contactus.html" class="nav-active">Contact</a></li>
+        </ul>
+        <button id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Hero ─────────────────────────────────────────────────────── -->
+  <section class="cu-hero">
+    <div class="cu-hero-bg"></div>
+    <div class="container cu-hero-inner">
+      <p class="cu-hero-label">Team Ely · Sweden</p>
+      <h1>Clean is the baseline.<br><em>We go further.</em></h1>
+      <p class="cu-hero-sub">There are cleaners. Then there is Team Ely. We show up on time, pay attention to every detail, and leave your space feeling exactly as it should.</p>
+      <div class="cu-hero-actions">
+        <a href="contact.html" class="btn-primary">Reserve your clean →</a>
+        <a href="#services" class="btn-ghost-dark">See our services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ─────────────────────────────────────────────────── -->
+  <!--
+  <section class="cu-services" id="services">
+    <div class="container">
+      <div class="cu-services-header reveal">
+        <div class="section-label">What we take care of</div>
+        <h2>Every space,<br>attended to.</h2>
+      </div>
+      <div class="cu-services-grid reveal">
+
+        <div class="cu-svc-card">
+          <span class="svc-num">01</span>
+          <h3 class="svc-title">Home Cleaning</h3>
+          <p class="svc-tag">Your home, exactly as it should be.</p>
+          <p class="svc-desc">Every surface attended to. Every detail noticed. A level of care that feels personal — because it is. Weekly, bi-weekly, or monthly.</p>
+          <a href="contact.html" class="svc-link">Reserve your clean →</a>
+        </div>
+
+        <div class="cu-svc-card">
+          <span class="svc-num">02</span>
+          <h3 class="svc-title">Deep Cleaning</h3>
+          <p class="svc-tag">A complete renewal.</p>
+          <p class="svc-desc">We go further than clean. Every corner, every layer, every overlooked space — restored to its finest state. For moments that deserve nothing less.</p>
+          <a href="contact.html" class="svc-link">Reserve a deep clean →</a>
+        </div>
+
+        <div class="cu-svc-card">
+          <span class="svc-num">03</span>
+          <h3 class="svc-title">Office Cleaning</h3>
+          <p class="svc-tag">A space that speaks before you do.</p>
+          <p class="svc-desc">The environment you work in shapes the impression you leave. We make sure yours is immaculate, always — without you ever having to ask twice.</p>
+          <a href="contact.html" class="svc-link">Reserve office cleaning →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- ── Contact ───────────────────────────────────────────────────── -->
+  <section class="cu-contact" id="contact">
+    <div class="container">
+
+      <!-- FORM VIEW -->
+      <div id="contact-section" class="cu-inner">
+
+        <!-- Left info -->
+        <div class="reveal">
+          <div class="section-label">Book a service</div>
+          <h2 class="cu-heading">Tell us about<br>your space.</h2>
+          <p class="cu-desc">Share a few details and we'll get back to you with a personalised quote — pricing, scheduling, and the right service for your home or office.</p>
+
+          <ul class="cu-meta">
+            <li><span class="mi">📍</span><span>Stockholm, Sweden</span></li>
+            <li><span class="mi">🕐</span><span>We reply within 24 hours</span></li>
+          </ul>
+        </div>
+
+        <!-- Right form -->
+        <div class="contact-form-card reveal">
+          <form action="https://formspree.io/f/xkoyjpvl" method="POST" id="contact-form">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your name <span class="req">*</span></label>
+                <input id="name" name="name" type="text" placeholder="Full name" required />
+              </div>
+              <div class="form-group">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" placeholder="Optional" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email address <span class="req">*</span></label>
+                <input id="email" name="email" type="email" placeholder="your@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone number <span class="req">*</span></label>
+                <input id="phone" name="phone" type="tel" placeholder="+46 70 000 00 00" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Preferred date <span class="req">*</span></label>
+                <input id="date" name="date" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="sqm">Size of space (kvm) <span class="req">*</span></label>
+                <input id="sqm" name="sqm" type="number" placeholder="e.g. 85" min="1" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">Your city <span class="req">*</span></label>
+                <select id="city" name="city" required>
+                  <option value="">Choose city</option>
+                  <option>Stockholm</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="service">Type of service <span class="req">*</span></label>
+                <select id="service" name="service" required>
+                  <option value="">Choose service</option>
+                  <option>Home cleaning</option>
+                  <option>Deep cleaning</option>
+                  <option>Move cleaning</option>
+                  <option>Office cleaning</option>
+                  <option>Window cleaning</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Anything we should know?</label>
+              <textarea id="message" name="message" placeholder="Pets, access codes, special requests…"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-primary" type="submit">Submit your request</button>
+              <a class="btn-ghost" href="index.html">← Back to home</a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- SUCCESS VIEW -->
+      <div id="success-section" class="success-screen" style="display:none;">
+        <div class="section-label">All done</div>
+        <h2 class="cu-heading">We've received<br>your request.</h2>
+        <p class="cu-desc">Thank you for reaching out. We'll review your details and get back to you within 24 hours with a personalised proposal.<br><br>In the meantime, if anything changes — <a href="mailto:theteamely@gmail.com">theteamely@gmail.com</a></p>
+        <div style="margin-top:2rem;">
+          <a href="index.html" class="btn-primary">← Back to home</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────────────── -->
+  <footer>
+    Team Ely · Premium cleaning service
+  </footer>
+
+  <!-- ── Mobile Menu Drawer ───────────────────────────────────────── -->
+  <div id="mobile-backdrop"></div>
+  <div id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+    <div id="mobile-menu-header">
+      <div class="navbar-brand">
+        <div class="brand-name">Team Ely</div>
+        <div class="brand-sub">Premium Cleaning for Modern Homes</div>
+      </div>
+      <button id="mobile-menu-close" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <ul id="mobile-nav">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <script src="index.js"></script>
+  <script>
+    const form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const res = await fetch(form.action, {
+          method: 'POST', body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          window.location.href = 'contact-success.html';
+        }
+      });
+    }
+
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 150);
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => obs.observe(r));
+  </script>
+</body>
+
+</html>

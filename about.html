@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="images/logo-croped.png" type="image/png" />
+  <title>Team Ely · About Us</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="about.css" />
+</head>
+
+<body>
+
+  <!-- ── Sticky Header ────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" style="text-decoration:none; flex-shrink:0;">
+          <img src="images/logo-teamely.png" alt="Team Ely" class="navbar-logo" />
+        </a>
+        <ul class="navbar-nav">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="about.html" class="nav-active">About Us</a></li>
+          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <button id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── About Hero ────────────────────────────────────────────────── -->
+  <section class="about-hero">
+    <div class="container">
+      <h1>About our experience</h1>
+      <div class="about-hero-img">
+        <img src="images/window-huge.jpg" alt="Team Ely cleaning professionals" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Intro ─────────────────────────────────────────────────────── -->
+  <section class="about-intro">
+    <div class="container">
+      <h2>A cleaner home. A clearer mind.</h2>
+      <p>
+        We are passionate about creating clean, calm, and comfortable spaces for our clients.
+        Team Ely was built on the belief that a clean home should feel effortless — handled
+        by professionals you can trust, at a time that suits your life.
+      </p>
+      <p>
+        Our team brings structure, reliability, and care to every job. Whether it's a regular
+        home clean, a deep clean before a move, or a polished office environment — we treat
+        every space as if it were our own.
+      </p>
+      <div class="about-photos">
+        <div class="about-photo">
+          <img src="images/about1.jpg" alt="Professional cleaning" />
+        </div>
+        <div class="about-photo">
+          <img src="images/about2.jpg" alt="Spotless windows" />
+        </div>
+        <div class="about-photo">
+          <img src="images/about3.jpg" alt="Fresh fabrics" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Mission ───────────────────────────────────────────────────── -->
+  <section class="about-mission">
+    <div class="container">
+      <h2>Let us take care off your list</h2>
+      <p>
+        A typical home takes hours to clean properly. That's time you could spend on
+        the things that actually matter — family, work, rest, or simply enjoying your space.
+        Spend Sunday on you. We'll handle the rest.
+      </p>
+      <p>
+        We work with private homes, apartments, and offices across Stockholm. Our promise is simple:
+        professional results, every time, with a satisfaction guarantee. You are in control — we
+        just make it easy.
+      </p>
+      <div class="about-mission-img">
+        <img src="images/window-natur.jpg" alt="Team Ely at work" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ──────────────────────────────────────────────────── -->
+  <section class="about-services">
+    <div class="container">
+      <h2>What we offer</h2>
+      <div class="about-service-grid">
+
+        <div class="about-service-card">
+          <div class="about-service-img">
+            <img src="images/home-cleaning.jpg" alt="Home cleaning" />
+          </div>
+          <div class="about-service-body">
+            <h3>Home Cleaning</h3>
+            <p>Your home, exactly as it should be. Every surface attended to. Every detail noticed. 
+              A level of care that feels personal — because it is.</p>
+            <a href="contactus.html" class="about-service-link">Book home cleaning →</a>
+          </div>
+        </div>
+
+        <div class="about-service-card">
+          <div class="about-service-img">
+            <img src="images/deep-clean.jpg" alt="Deep cleaning" />
+          </div>
+          <div class="about-service-body">
+            <h3>Deep Cleaning</h3>
+            <p>A complete renewal. We go further than clean. Every corner, every layer,
+               every overlooked space — restored to its finest state. For moments that deserve nothing less.</p>
+            <a href="contactus.html" class="about-service-link">Book deep cleaning →</a>
+          </div>
+        </div>
+
+        <div class="about-service-card">
+          <div class="about-service-img">
+            <img src="images/office-clean.jpg" alt="Office cleaning" />
+          </div>
+          <div class="about-service-body">
+            <h3>Office Cleaning</h3>
+            <p>A space that speaks before you do.The environment you work in shapes the impression you leave. 
+              We make sure yours is immaculate, always — without you ever having to ask twice.</p>
+            <a href="contactus.html" class="about-service-link">Book office cleaning →</a>
+          </div>
+        </div>
+
+      </div>
+      <div class="about-cta">
+        <a href="contactus.html" class="btn-primary">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────────────── -->
+  <footer>
+    Team Ely · Premium cleaning service
+  </footer>
+
+  <!-- ── Mobile Menu Drawer ───────────────────────────────────────── -->
+  <div id="mobile-backdrop"></div>
+  <div id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+    <div id="mobile-menu-header">
+      <div class="navbar-brand">
+        <div class="brand-name">Team Ely</div>
+        <div class="brand-sub">Premium Cleaning for Modern Homes</div>
+      </div>
+      <button id="mobile-menu-close" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <ul id="mobile-nav">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Ely · Book a Service</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="booking.css" />
+</head>
+
+<body>
+
+  <!-- ── Sticky Header ────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" style="text-decoration:none; flex-shrink:0;">
+          <img src="logo-clear.png" alt="Team Ely" class="navbar-logo" />
+        </a>
+        <ul class="navbar-nav">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#gallery">Gallery</a></li>
+          <li><a href="booking.html" class="nav-active">Book</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="booking.html">Contact Us</a></li>
+        </ul>
+        <button id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Booking Hero ──────────────────────────────────────────────── -->
+  <section class="booking-hero">
+    <div class="container">
+      <div class="booking-wrap">
+
+        <!-- Left info panel -->
+        <div class="booking-info">
+          <div class="section-label">Contact</div>
+          <h1>Request a quote in minutes</h1>
+          <p>Fill in the form and we will get back to you quickly with pricing and a suggested service setup for your home or office.</p>
+
+          <ul class="booking-meta">
+            <li>
+              <span class="meta-icon">✉</span>
+              <span>theteamely@gmail.com</span>
+            </li>
+            <li>
+              <span class="meta-icon">📍</span>
+              <span>Stockholm, Sweden</span>
+            </li>
+            <li>
+              <span class="meta-icon">🕐</span>
+              <span>We reply within 24 hours</span>
+            </li>
+          </ul>
+
+          <div class="booking-services">
+            <div class="bk-service">🧹 Home cleaning</div>
+            <div class="bk-service">🔍 Deep cleaning</div>
+            <div class="bk-service">📦 Move cleaning</div>
+            <div class="bk-service">🏢 Office cleaning</div>
+          </div>
+        </div>
+
+        <!-- Right form panel -->
+        <div class="booking-form-card">
+          <form action="https://formspree.io/f/xkoyjpvl" method="POST">
+
+            <div class="form-grid two">
+              <div class="form-group">
+                <label for="name">Full name <span class="req">*</span></label>
+                <input id="name" name="name" type="text" placeholder="Full name" required />
+              </div>
+              <div class="form-group">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" placeholder="Company (optional)" />
+              </div>
+            </div>
+
+            <div class="form-grid two">
+              <div class="form-group">
+                <label for="email">Email <span class="req">*</span></label>
+                <input id="email" name="email" type="email" placeholder="e-post" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone number <span class="req">*</span></label>
+                <input id="phone" name="phone" type="tel" placeholder="Telefonnummer" required />
+              </div>
+            </div>
+
+            <div class="form-grid two">
+              <div class="form-group">
+                <label for="date">Preferred date <span class="req">*</span></label>
+                <input id="date" name="date" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="sqm">Square metres (kvm) <span class="req">*</span></label>
+                <input id="sqm" name="sqm" type="number" placeholder="Kvm" min="1" required />
+              </div>
+            </div>
+
+            <div class="form-grid two">
+              <div class="form-group">
+                <label for="city">City <span class="req">*</span></label>
+                <select id="city" name="city" required>
+                  <option value="">Choose city</option>
+                  <option>Stockholm</option>
+                  <option>Gothenburg</option>
+                  <option>Malmö</option>
+                  <option>Uppsala</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="service">Service type <span class="req">*</span></label>
+                <select id="service" name="service" required>
+                  <option value="">Choose service</option>
+                  <option>Home cleaning</option>
+                  <option>Deep cleaning</option>
+                  <option>Move cleaning</option>
+                  <option>Office cleaning</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message <span class="req">*</span></label>
+              <textarea id="message" name="message" placeholder="Tell us what you need" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-primary" type="submit">Send request</button>
+              <a class="btn-secondary" href="index.html">Back to home</a>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────────────── -->
+  <footer>
+    Team Ely · Premium cleaning service
+  </footer>
+
+  <!-- ── Mobile Menu Drawer ───────────────────────────────────────── -->
+  <div id="mobile-backdrop"></div>
+  <div id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+    <div id="mobile-menu-header">
+      <div class="navbar-brand">
+        <div class="brand-name">Team Ely</div>
+        <div class="brand-sub">Premium Cleaning for Modern Homes</div>
+      </div>
+      <button id="mobile-menu-close" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <ul id="mobile-nav">
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="booking.html">Book now</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="booking.html">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+
+</html>

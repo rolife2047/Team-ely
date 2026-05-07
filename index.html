@@ -1,0 +1,337 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Ely · Premium Cleaning Service</title>
+  <link rel="stylesheet" href="index.css" />
+  <link rel="icon" href="images/logo-croped.png" type="image/png" />
+</head>
+
+<body>
+
+  <!-- ── Cookie Banner ────────────────────────────────────────────── -->
+  <div id="cookie-banner">
+    <div class="inner">
+      <p>
+        Denna webbplats använder cookies för att ge dig den bästa möjliga användarupplevelsen.
+        Cookies lagras i din webbläsare och används för att känna igen dig när du återvänder
+        till vår webbplats. De hjälper oss också att förstå vilka delar av sidan du tycker är
+        mest intressanta och användbara. Genom att acceptera cookies kan du få en optimerad
+        upplevelse.
+      </p>
+      <div class="actions">
+        <button id="cookie-accept">Acceptera</button>
+        <button id="cookie-reject">Inställningar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Sticky Header ────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" style="text-decoration:none; flex-shrink:0;">
+          <img src="images/logo-teamely.png" alt="Team Ely" class="navbar-logo" />
+        </a>
+        <ul class="navbar-nav">
+          <li><a href="#services">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contactus.html">Contact</a></li>
+        </ul>
+        <button id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Hero ─────────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left column -->
+        <div>
+<h1 class="hero-title">
+            Your space, handled with care.
+            <span class="accent">Every visit. Every detail. Every time.</span>
+          </h1>
+          <p class="hero-sub">
+            Team Ely! We show up on time, we do the work properly, and we leave
+             your space exactly as it should be. No reminders needed, no corners cut.
+              Just a consistent level of care you can rely on — week after week.
+          </p>
+          <div class="hero-actions">
+            <a href="contactus.html" class="btn-primary">Book now</a>
+            <a href="#contact" class="btn-secondary">Request a quote</a>
+          </div>
+          <div class="hero-chips">
+            <div class="hero-chip">Premium brand presentation</div>
+            <div class="hero-chip">Clear contact experience</div>
+            <div class="hero-chip">Built for customers</div>
+            <div class="hero-chip">Phone, email &amp; consultation flow</div>
+          </div>
+        </div>
+
+        <!-- Right column — stats card -->
+        <div class="tilt-wrap" id="tilt-wrap">
+          <div class="tilt-blob-1"></div>
+          <div class="tilt-blob-2"></div>
+          <div class="stats-card" id="tilt-card">
+            <div class="stat-item">
+              <div class="stat-value">4.5★</div>
+              <div class="stat-label">rating</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-value">62</div>
+              <div class="stat-label">reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ─────────────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <div class="section-label">About the brand</div>
+          <h2>A calmer, clearer, more trustworthy cleaning brand.</h2>
+          <p>
+            This version of Team Ely is optimized for clients: cleaner copy,
+            structured booking, premium visual balance, and a more direct path
+            from first interest to consultation or booking.
+          </p>
+        </div>
+        <div class="about-points">
+          <div class="about-point">Premium without feeling flashy</div>
+          <div class="about-point">Simple flow for busy clients</div>
+          <div class="about-point">Clean wording that feels international</div>
+          <div class="about-point">Built to improve trust and conversions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Gallery ───────────────────────────────────────────────────── -->
+  <section id="gallery" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Gallery</div>
+          <h2>A service quality clients can see immediately</h2>
+        </div>
+        <p>
+          The visual presentation focuses on the details people notice first:
+          light, order, freshness, and a sense of calm cleanliness.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-card">
+          <div class="gallery-img"><img src="images/service1.jpg" alt="Spotless windows" /></div>
+          <h3>Spotless windows</h3>
+          <p>Clean, bright windows that instantly improve the feeling of order and comfort in a home.</p>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img"><img src="images/service2.jpg" alt="Carefully cleaned surfaces" /></div>
+          <h3>Carefully cleaned surfaces</h3>
+          <p>Tables, desks, and everyday surfaces treated with precision for a polished result.</p>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-img"><img src="images/service3.jpg" alt="Refreshed fabrics" /></div>
+          <h3>Refreshed fabrics</h3>
+          <p>Deep cleaning that restores freshness, hygiene, and peace of mind in the most used areas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ──────────────────────────────────────────────────── -->
+  <section id="services" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Services</div>
+          <h2>Precision cleaning for spaces that matter.</h2>
+        </div>
+        <p>
+          Each service is tailored to meet specific needs. Choose the one that best fits your
+           situation and receive professional attention from the very first contact.
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><img src="images/deep-clean.jpg" alt="Deep home cleaning" /></div>
+          <h3>Deep home cleaning</h3>
+          <p>A comprehensive service for homes that require thorough cleaning every room, surface,
+             and finish treated with the highest level of care and attention to detail.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><img src="images/moving.jpg" alt="Move-in & move-out cleaning" /></div>
+          <h3>Move-in & move-out cleaning</h3>
+          <p>We prepare the property before handover or occupation. Ideal for landlords, tenants,
+            and real estate agencies that demand a spotless standard at every transition.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><img src="images/window.jpg" alt="Window & glass cleaning" /></div>
+          <h3>Window & glass cleaning</h3>
+          <p>Expert treatment of windows, glass partitions, and glazed surfaces. Streak-free,
+            residue-free results for both interior and exterior applications.
+          </p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><img src="images/gym-clean.jpg" alt="Offices & Fitness facilities" /></div>
+          <h3>Offices &amp; Fitness facilities</h3>
+          <p>Regular maintenance for workplaces, gyms, and commercial premises. Discreet, punctual, 
+            and tailored protocols adapted to each type of business environment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Reviews ───────────────────────────────────────────────────── -->
+  <section id="reviews">
+    <div class="container">
+      <div class="reviews-header">
+        <div>
+          <div class="section-label">Social proof</div>
+          <h2>What clients are saying</h2>
+        </div>
+        <div class="reviews-badge">4.7 stars · 62 reviews</div>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Absolutely impeccable work. They were on time, thorough, and left every corner of my home looking brand new. I couldn't be happier."</p>
+          <div class="review-meta">
+            <div class="name">Antonio Nuñez</div>
+            <div class="date">7 months ago</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Otroligt nöjd med resultatet. Varje rum städades med stor omsorg och precision. Hemmet kändes verkligen fräscht och välkomnande efteråt."</p>
+          <div class="review-meta">
+            <div class="name">Erik Lindström</div>
+            <div class="date">5 månader sedan</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Quedé impresionado con la calidad del trabajo. Llegaron a tiempo, fueron muy meticulosos y dejaron el apartamento en condiciones perfectas."</p>
+          <div class="review-meta">
+            <div class="name">Carlos Ramírez</div>
+            <div class="date">hace 4 meses</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"I've tried several cleaning services before, but nothing compares to this level of care and attention to detail. My home felt completely transformed."</p>
+          <div class="review-meta">
+            <div class="name">mae tuanis</div>
+            <div class="date">1 year ago</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Punktliga, professionella och väldigt noggranna. De tog hand om alla detaljer som jag brukar missa själv. Kommer definitivt att boka igen."</p>
+          <div class="review-meta">
+            <div class="name">Anna Karlsson</div>
+            <div class="date">8 månader sedan</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Un servicio de limpieza excepcional. Cada rincón fue atendido con cuidado y profesionalismo. El resultado superó todas mis expectativas."</p>
+          <div class="review-meta">
+            <div class="name">María González</div>
+            <div class="date">hace 6 meses</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Professional, reliable, and genuinely thorough. They handled everything from the kitchen to the bathrooms without missing a single spot. Highly recommend."</p>
+          <div class="review-meta">
+            <div class="name">Sarah M.</div>
+            <div class="date">3 months ago</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Bästa städtjänsten jag har anlitat. Smidigt att boka, trevligt bemötande och ett fantastiskt slutresultat. Verkligen värt varje krona."</p>
+          <div class="review-meta">
+            <div class="name">Johan Berg</div>
+            <div class="date">2 månader sedan</div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>"Muy profesionales y puntuales. Se nota que se preocupan por hacer un trabajo de verdad bien hecho. Lo recomiendo sin dudarlo."</p>
+          <div class="review-meta">
+            <div class="name">Lucía Martínez</div>
+            <div class="date">hace 9 meses</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ── Footer ────────────────────────────────────────────────────── -->
+  <footer>
+    Team Ely · Premium cleaning website concept optimized for clients
+  </footer>
+
+  <!-- ── Chatbot Widget ───────────────────────────────────────────── -->
+
+  <button id="chat-bubble" aria-label="Open chat">💬</button>
+
+  <div id="chat-panel" role="dialog" aria-label="Team Ely chat assistant">
+    <div id="chat-panel-header">
+      <div>
+        Team Ely Assistant
+        <br><span>Ask anything about our services</span>
+      </div>
+      <button id="chat-close" aria-label="Close chat">&#x2715;</button>
+    </div>
+    <div id="chat-messages"></div>
+    <div id="chat-input-row">
+      <input id="chat-input" type="text" placeholder="Type a message&hellip;" autocomplete="off" />
+      <button id="chat-send">Send</button>
+    </div>
+  </div>
+
+  <!-- ── Mobile Menu Drawer ───────────────────────────────────────── -->
+  <div id="mobile-backdrop"></div>
+  <div id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+    <div id="mobile-menu-header">
+      <div class="navbar-brand">
+        <div class="brand-name">Team Ely</div>
+        <div class="brand-sub">Premium Cleaning for Modern Homes</div>
+      </div>
+      <button id="mobile-menu-close" aria-label="Close menu">&#x2715;</button>
+    </div>
+    <ul id="mobile-nav">
+      <li><a href="#services">Services</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="contactus.html">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ── JavaScript ────────────────────────────────────────────────── -->
+
+  <script src="index.js"></script>
+</body>
+
+</html>

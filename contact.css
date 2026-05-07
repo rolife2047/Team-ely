@@ -1,0 +1,198 @@
+.nav-active { color: var(--accent) !important; font-weight: 700; }
+
+/* ── Page layout ─────────────────────────────────────────────────── */
+.contact-page {
+  padding: 3rem 0 5rem;
+  min-height: calc(100vh - 80px);
+}
+
+/* ── Two-column inner ────────────────────────────────────────────── */
+.contact-inner {
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .contact-inner {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+  }
+}
+
+/* ── Left info panel ─────────────────────────────────────────────── */
+.contact-heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+  margin-top: 0.75rem;
+}
+
+.contact-desc {
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+  max-width: 380px;
+}
+
+.contact-desc a { color: var(--accent); text-decoration: none; }
+
+.contact-meta {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contact-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--text-mid);
+}
+
+.contact-meta a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.meta-icon { font-size: 1rem; flex-shrink: 0; }
+
+.contact-services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.cs-item {
+  background: var(--bg-section);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-mid);
+}
+
+/* ── Right form card ─────────────────────────────────────────────── */
+.contact-form-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 560px) {
+  .form-row { grid-template-columns: 1fr 1fr; }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--bg-section);
+  border: 1.5px solid var(--border);
+  border-radius: 0.875rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  margin-bottom: 0;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-ghost {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.btn-ghost:hover { color: var(--text); }
+
+.req { color: #e53e3e; }
+
+/* ── Success screen ──────────────────────────────────────────────── */
+.success-screen {
+  padding: 4rem 0;
+  max-width: 600px;
+}
+
+/* ── Reveal animation ────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Mobile ─────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .contact-page { padding: 2rem 0 3rem; }
+  .contact-inner { gap: 2rem; }
+  .contact-form-card { padding: 1.75rem; }
+  .contact-services { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+}
+
+@media (max-width: 480px) {
+  .contact-form-card { padding: 1.25rem; }
+  .contact-services { grid-template-columns: 1fr; }
+  .form-actions { flex-direction: column; align-items: stretch; }
+  .form-actions .btn-primary,
+  .form-actions .btn-ghost { text-align: center; }
+  .contact-heading { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+}
